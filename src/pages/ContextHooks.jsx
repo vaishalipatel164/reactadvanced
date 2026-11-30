@@ -17,10 +17,19 @@ function ContextHooks() {
 
   useEffect(() => {
     const page = searchParams.get("page") ?? 1;
+
     if (location.pathname.includes("tags")) {
-      const tag = location.pathname.split("/").at(-1);      //iska mtlb tag wala show krna hai
+      const tag = location.pathname.split("/").at(-1).replaceAll("-"," ");      //iska mtlb tag wala page show krna hai
+      fetchBlogPosts(Number(page), tag);
     }
-  },[]);
+    else if(location.pathname.includes("categories") ) {
+      const category = location.pathname.split("/").at(-1).replaceAll("-"," ");
+      fetchBlogPosts(Number(page), null, category);
+    }
+    else{
+      fetchBlogPosts(Number(page));
+    }
+  },[location.pathname, location.search ]);
   return (
     <>
     <Routes>
